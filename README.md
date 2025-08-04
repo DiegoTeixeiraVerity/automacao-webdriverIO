@@ -1,16 +1,16 @@
 # WebdriverIO
 
-Este projeto propõe uma estrutura de automação de testes para aplicações frontend em dispositivos Android e iOS, fazendo uso das ferramentas WebdriverIO e Appium.
+Este projeto apresenta uma estrutura de automação de testes voltada para aplicações frontend em dispositivos Android e iOS, utilizando as ferramentas WebDriverIO e Appium para garantir testes eficientes e multiplataforma.
 
 ## 👨‍💻 Autor
 
-Marlon Amorim
+Diego Teixeira
 
 ## 📝 Passos Para baixar o Projeto
 
 1. Clone do repositório:
     ```
-    git clone git@github.com:strMarlon/automacao-webdriverIO.git
+    git clone ""
     ```
 
 2. Entre no diretório do projeto:
@@ -33,78 +33,47 @@ Marlon Amorim
 
 ```
 📁 app                # Aplicativos .apk e .app utilizados para execução local
-📁 logs               # Logs de execução
 📁 node_modules       # Módulos Node instalados
+📁 configs            # Configuração local para rodar os projetos
 📁 reports            # Relatórios e prints de execução no BrowserStack
 📁 screens            # PageObjects com mapeamento e ações dos elementos de tela
 📁 tests              # Casos de teste automatizados
 📄 .gitignore         # Arquivo para ignorar arquivos e pastas no Git
 📄 .babel.config.js   # Configurações Babel para transpilação
 📄 package.json       # Metadados, scripts e dependências do projeto
-📄 wdio.android.conf.js      # Configuração local Android
-📄 wdio.ios.conf.js          # Configuração local iOS
-📄 wdio.android.bs.conf.js   # Configuração Android BrowserStack
 ```
 
 ## 💻 Scripts disponíveis
 
 ```json
-"scripts": {
-  "wdio_android": "wdio run wdio.android.conf.js",
-  "wdio_ios": "wdio run wdio.ios.conf.js",
-  "wdio_android_BS": "wdio run wdio.android.bs.conf.js",
-  "allure:generate": "allure generate allure-results --clean -o allure-report",
-  "allure:open": "allure open allure-report"
-}
+ "scripts": {
+    "wdio_android": "npx wdio ./configs/wdio.android.conf.js",
+    "wdio_ios": "npx wdio ./configs/wdio.ios.conf.js",
+    "wdio_browserStack": "npx wdio ./configs/wdio.browserStack.conf.js",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  }
 ```
 
 ## 🧪 Cenários de Teste
 
-- **[CT01]** - Validar as labels exibidas na tela "Forms".  
-  _Garante que todos os textos esperados estão presentes na interface._
-
-- **[CT02]** - Preencher o campo "Input field" e verificar a label "Click to turn the switch ON" na tela "Forms".  
-  _Testa o comportamento dinâmico da tela ao preencher um campo._
-
-- **[CT03]** - Acionar o Feature Toggle e validar a label "Click to turn the switch OFF" na tela "Forms".  
-  _Confirma a mudança de estado do botão de alternância._
-
-- **[CT04]** - Validar as labels apresentadas na tela "Home".  
-  _Verifica se os textos estão corretos e visíveis na tela inicial._
-
-- **[CT05]** - Verificar a ação de clique no botão "Home".  
-  _Garante que o botão está funcionando e redireciona corretamente._
-
-- **[CT06]** - Validar a exibição e funcionalidade do botão "Login".  
-  _Confirma que o botão aparece e responde ao clique._
-
-- **[CT07]** - Verificar mensagens de erro ao deixar os campos de e-mail e senha em branco na tela "Login".  
-  _Assegura que a validação de campos obrigatórios está ativa._
-
-- **[CT08]** - Validar as labels da subtela "Login" dentro da tela "Login".  
-  _Testa a presença dos textos corretos na subtela de autenticação._
-
-- **[CT09]** - Validar o preenchimento dos campos de e-mail e senha na tela "Login".  
-  _Garante que os dados são aceitos corretamente nos campos._
-
-- **[CT10]** - Verificar as ações e os resultados esperados da subtela "Sign Up" na tela "Login".  
-  _Valida o fluxo de cadastro de novos usuários._
+Este projeto apresenta uma estrutura de automação de testes voltada para aplicações frontend em dispositivos Android e iOS, utilizando WebDriverIO e Appium. Os testes automatizados cobrem cenários essenciais das telas "Forms", "Home" e "Login", garantindo a verificação de elementos visuais, comportamento dinâmico dos componentes, fluxos de navegação e validações de campos obrigatórios, assegurando a estabilidade e usabilidade da aplicação móvel.
 
 ## ▶️ Como executar os testes
 
 - Android local:
   ```bash
-  npx run wdio_android
+  npx wdio ./configs/wdio.android.conf.js
   ```
 
 - iOS local:
   ```bash
-  npx run wdio_ios
+  npx wdio ./configs/wdio.ios.conf.js
   ```
 
-- Android BrowserStack:
+- BrowserStack:
   ```bash
-  npx run wdio_android_BS
+  npx wdio ./configs/wdio.browserStack.conf.js
   ```
 
 ## 📊 Relatórios Allure
@@ -117,4 +86,4 @@ allure generate allure-results --clean -o allure-report && allure open
 
 ## 🔁 Pipeline CI/CD
 
-Este projeto usa o GitHub CI para automação dos testes. A configuração do pipeline está no arquivo `.github/workflows/main.yml`.
+Este projeto utiliza o GitHub Actions como ferramenta de integração contínua para automatizar a execução dos testes. A definição do pipeline está localizada no arquivo .github/main.yml.

@@ -1,8 +1,7 @@
 /node_modules
 /apps/**/*.apk
 /apps/**/*.app
-/allure-report
+/allure-results
 /logs
 /package-lock.json
-/allure-results
-/reports/report-android-browserstack
+/reports

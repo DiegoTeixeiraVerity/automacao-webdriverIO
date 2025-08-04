@@ -1,4 +1,4 @@
-name: Testes no BrowserStack
+name: Testes BrowserStack
 
 on:
   push:
@@ -24,6 +24,6 @@ jobs:
 
       - name: Executar testes com WebDriverIO no BrowserStack
         env:
-          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BROWSERSTACK_USERNAME: ${{}}
+          BROWSERSTACK_ACCESS_KEY: ${{}}
         run: npx wdio run wdio.android.bs.conf.js

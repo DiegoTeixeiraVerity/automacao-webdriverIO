@@ -1,68 +1,29 @@
 const path = require('path');
 
 exports.config = {
-    //
-    // ====================
-    // Runner Configuration
-    // ====================
-    // WebdriverIO supports running e2e tests as well as unit and component tests.
+
+    logLevel: 'debug', 
     runner: 'local',
-    
     port: 4723,
-    //
-    // ==================
-    // Specify Test Files
-    // ==================
-    // Define which test specs should run. The pattern is relative to the directory
-    // of the configuration file being run.
-    //
-    // The specs are defined as an array of spec files (optionally using wildcards
-    // that will be expanded). The test for each spec file will be run in a separate
-    // worker process. In order to have a group of spec files run in the same worker
-    // process simply enclose them in an array within the specs array.
-    //
-    // The path of the spec files will be resolved relative from the directory of
-    // of the config file unless it's absolute.
-    //
     specs: [
-        './tests/forms/forms.test.js',
-        './tests/home/home.test.js',
-        './tests/login/login.test.js'
+        '../tests/validandoApp.test.js'
     ],
-    // Patterns to exclude.
     exclude: [
         // 'path/to/excluded/files'
     ],
-    //
-    // ============
-    // Capabilities
-    // ============
-    // Define your capabilities here. WebdriverIO can run multiple capabilities at the same
-    // time. Depending on the number of capabilities, WebdriverIO launches several test
-    // sessions. Within your capabilities you can overwrite the spec and exclude options in
-    // order to group specific specs to a specific capability.
-    //
-    // First, you can define how many instances should be started at the same time. Let's
-    // say you have 3 different capabilities (Chrome, Firefox, and Safari) and you have
-    // set maxInstances to 1; wdio will spawn 3 processes. Therefore, if you have 10 spec
-    // files and you set maxInstances to 10, all spec files will get tested at the same time
-    // and 30 processes will get spawned. The property handles how many capabilities
-    // from the same test should run tests.
-    //
-    maxInstances: 10,
+    maxInstances: 1,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        'appium:platformName': 'iOS',
-        'appium:platformVersion': '18.4',
-        'appium:deviceName': 'iPhone 11',
-        'appium:automationName': 'XCUITest',
-        'appium:app': path.join(process.cwd(), "./app/ios/wdiodemoapp.app"),
+        'appium:platformName': 'Android',
+        'appium:platformVersion': '16.0',
+        'appium:deviceName': 'Pixel 6',
+        'appium:automationName': 'UIAutomator2',
+        'appium:app': path.resolve('./app/android/android.wdio.native.app.v1.0.8.apk') 
     }],
-    //
     // ===================
     // Test Configurations
     // ===================
@@ -96,7 +57,7 @@ exports.config = {
     baseUrl: 'http://localhost',
     //
     // Default timeout for all waitFor* commands.
-    waitforTimeout: 10000,
+    waitforTimeout: 15000,
     //
     // Default timeout in milliseconds for request
     // if browser driver or grid doesn't send response
@@ -109,8 +70,18 @@ exports.config = {
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    connectionRetryCount: 3,
-    services: ['appium'],
+    services: [
+        ['appium', {
+            command: 'appium',
+            args: {
+      // 'base-path': '/wd/hub',
+      // 'address': 'localhost',
+      // 'port': 4723,
+            }
+        }]
+    ],
+    path: '/wd/hub',
+    port: 4723,
     //
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
@@ -119,9 +90,6 @@ exports.config = {
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
     framework: 'mocha',
-    waitforTimeout: 18000,
-    connectionRetryTimeout: 90000,
-    
     //
     // The number of times to retry the entire specfile when it fails as a whole
     // specFileRetries: 1,
@@ -135,7 +103,14 @@ exports.config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec'],
+    reporters: [
+        'spec',
+        ['allure', {
+          outputDir: 'allure-results',
+          disableWebdriverStepsReporting: true,
+          disableWebdriverScreenshotsReporting: false,
+        }]
+      ],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
@@ -143,7 +118,6 @@ exports.config = {
         ui: 'bdd',
         timeout: 60000
     },
-
     //
     // =====
     // Hooks

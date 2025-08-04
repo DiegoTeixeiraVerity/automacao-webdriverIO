@@ -25,9 +25,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        './tests/forms/forms.test.js',
-        './tests/home/home.test.js',
-        './tests/login/login.test.js'
+        '../tests/validandoApp.test.js'
     ],
     // Patterns to exclude.
     exclude: [
@@ -49,20 +47,19 @@ exports.config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 1,
+    maxInstances: 10,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        'appium:platformName': 'Android',
-        'appium:platformVersion': '16.0',
-        'appium:deviceName': 'Pixel 6',
-        'appium:automationName': 'UIAutomator2',
-        'appium:app': path.resolve('./app/android/android.wdio.native.app.v1.0.8.apk') 
+        'appium:platformName': 'iOS',
+        'appium:platformVersion': '18.4',
+        'appium:deviceName': 'iPhone 11',
+        'appium:automationName': 'XCUITest',
+        'appium:app': path.join(process.cwd(), "./app/ios/wdiodemoapp.app"),
     }],
-
     //
     // ===================
     // Test Configurations
@@ -110,15 +107,8 @@ exports.config = {
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    services: [  
-        ['appium', {
-            args: {
-                address: 'localhost',
-                port: 4723
-            },
-            logPath: './'
-        }]
-    ],
+    connectionRetryCount: 3,
+    services: ['appium'],
     //
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
@@ -127,6 +117,8 @@ exports.config = {
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
     framework: 'mocha',
+    waitforTimeout: 18000,
+    connectionRetryTimeout: 90000,
     
     //
     // The number of times to retry the entire specfile when it fails as a whole
@@ -141,14 +133,7 @@ exports.config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: [
-        'spec',
-        ['allure', {
-          outputDir: 'allure-results',
-          disableWebdriverStepsReporting: true,
-          disableWebdriverScreenshotsReporting: false,
-        }]
-      ],
+    reporters: ['spec'],
 
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
